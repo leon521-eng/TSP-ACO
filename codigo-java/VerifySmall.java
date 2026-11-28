@@ -2,6 +2,19 @@ package aco;
 
 import java.util.Locale;
 
+/**
+ * Verificacion del ACO con el ejemplo de 6 ciudades de la guia de teoria.
+ *
+ * Coordenadas (seccion 6 de la guia):
+ *     0 = (0, 0), 1 = (1, 4), 2 = (3, 1), 3 = (4, 5), 4 = (6, 2), 5 = (7, 6)
+ * Optimo verificado por enumeracion en la guia: 20.895, ruta (0,1,3,5,4,2,0).
+ * Vecino mas cercano desde 0: 28.6365 (la guia de teoria lo redondea a
+ * 28.637; el programa imprime 28.636). La comprobacion usa tolerancia 0.01,
+ * asi que ambos valores pasan.
+ *
+ * Espejo de verify_small.py. Uso:
+ *     java aco.VerifySmall
+ */
 public class VerifySmall {
 
     static final double[][] COORDS = {

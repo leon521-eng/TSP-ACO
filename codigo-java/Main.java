@@ -6,6 +6,36 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Locale;
 
+/**
+ * Corredor del ACO en Java. Espejo de run_dataset.py / run_sgb128.py
+ * (protocolo de 5 semillas) y de two_opt.py (pulido 2-opt).
+ *
+ * Main NO contiene nada del algoritmo: lee argumentos, llama a las demas
+ * clases, valida la ruta y escribe los archivos de salida.
+ *
+ * Uso (desde codigo-java/, despues de compilar con `javac -d . *.java`):
+ *
+ *   java aco.Main verify
+ *       Ejemplo de 6 ciudades: fuerza bruta, vecino mas cercano y ACO.
+ *
+ *   java aco.Main run <archivo_xy> <iteraciones> <semilla> <prefijo_salida>
+ *       Una corrida ACO con la semilla indicada. Escribe
+ *       <prefijo>_convergencia.csv y <prefijo>_resultado.json (en el JSON,
+ *       seeds_tried = [semilla] y seed_selection = "semilla manual").
+ *
+ *   java aco.Main protocol <archivo_xy> <prefijo_salida>
+ *       Semillas [1, 7, 42, 123, 2026] a 300 iteraciones, se queda con la
+ *       mejor y la re-corre a 500 iteraciones. Escribe el CSV y el JSON de
+ *       la corrida final (seed_selection = "mejor de 5 semillas").
+ *
+ *   java aco.Main polish <archivo_xy> <prefijo_salida>
+ *       Igual que protocol y ademas aplica 2-opt al mejor tour.
+ *       Escribe tambien <prefijo>_resultado_2opt.json y
+ *       <prefijo>_resultado_2opt_ruta.txt (para aco.VisorTSP).
+ *
+ * Ejemplo completo:
+ *   java aco.Main polish ../datos/wg59_xy.txt ../resultados-java/wg59
+ */
 public class Main {
 
     static final long[] SEEDS_TRIED = {1, 7, 42, 123, 2026};
@@ -139,6 +169,7 @@ public class Main {
             double improvement = 100.0 * (res.bestCost - opt.cost) / res.bestCost;
             writeTwoOptJson(outPrefix + "_resultado_2opt.json", dataset, n, res,
                     opt, improvement);
+            writeRouteTxt(outPrefix + "_resultado_2opt_ruta.txt", opt.tour);
             System.out.printf("[%s] ACO %.3f -> 2-opt %.3f (mejora %.2f%%, %d swaps, %.2f s)%n",
                     dataset, res.bestCost, opt.cost, improvement,
                     opt.swaps, opt.timeSeconds);
@@ -265,6 +296,19 @@ public class Main {
         sb.append("}\n");
         try (PrintWriter w = openWriter(path)) {
             w.print(sb);
+        }
+    }
+
+    /**
+     * Ruta pulida, un indice por linea (incluido el 0 de regreso), para que
+     * VisorTSP la lea sin un parser JSON. Se escribe junto al JSON del 2-opt.
+     */
+    static void writeRouteTxt(String path, int[] tour) throws IOException {
+        try (PrintWriter pw = openWriter(path)) {
+            for (int c : tour) {
+                pw.println(c);
+            }
+            pw.println(0); // regreso al inicio
         }
     }
 

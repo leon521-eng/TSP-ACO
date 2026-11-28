@@ -1,0 +1,3 @@
+# Artefactos de compilacion (el paquete aco/ se genera con javac -d .)
+codigo-java/aco/*.class
+*.class

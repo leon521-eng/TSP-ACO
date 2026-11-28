@@ -6,6 +6,17 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Carga de datasets y utilidades de distancias.
+ *
+ * Espejo de load_xy / distance_matrix / tour_length de aco.py:
+ * los archivos *_xy.txt de Burkardt tienen lineas de comentario que
+ * empiezan con '#'; el resto son pares (x, y). Las distancias son
+ * euclidianas a partir de las coordenadas.
+ *
+ * Es la unica clase que no depende de ninguna otra del proyecto: todas
+ * las demas dependen de ella.
+ */
 public class DatasetLoader {
 
     /** Lee un archivo *_xy.txt y devuelve las coordenadas como double[n][2]. */

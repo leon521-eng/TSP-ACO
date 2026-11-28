@@ -10,6 +10,6 @@
   "improvement_absolute": 1019.3004087810841,
   "improvement_percent": 5.035710756622848,
   "n_swaps": 7,
-  "execution_time_seconds": 7.38091E-4,
+  "execution_time_seconds": 0.001015127,
   "route_validated": true
 }

@@ -2,6 +2,24 @@ package aco;
 
 import java.util.Random;
 
+/**
+ * ACO (Ant Colony Optimization, Ant System de Dorigo) implementado desde
+ * cero para el Proyecto Final III — TSP con Metaheurísticas.
+ *
+ * Espejo exacto de aco.py: mismas formulas, mismos parametros y mismo
+ * orden de operaciones. Solo cambia el generador aleatorio (java.util.Random
+ * en vez de numpy), asi que los resultados numericos difieren ligeramente
+ * de la version Python, pero deben caer en el mismo rango.
+ *
+ * Parametros clasicos de Dorigo (segun la guia de teoria):
+ *     alpha = 1  (peso de la feromona)
+ *     beta  = 5  (peso de la heuristica eta = 1/d)
+ *     rho   = 0.5 (evaporacion)
+ *     Q     = 100 (constante de deposito)
+ *     m     = n  (m = n hormigas; todas parten de la ciudad de inicio)
+ * Ciudad de inicio fija: 0 (reproducibilidad).
+ * Feromona inicial: tau0 = m / L_NN (costo del vecino mas cercano).
+ */
 public class Aco {
 
     public static final double ALPHA = 1.0;

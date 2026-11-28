@@ -1,5 +1,17 @@
 package aco;
 
+/**
+ * 2-opt: busqueda local por intercambio de aristas, implementada desde cero.
+ *
+ * Espejo exacto de two_opt.py: dado un tour, busca repetidamente el par de
+ * aristas cuya eliminacion y reconexion cruzada (inversion del segmento
+ * entre ambas) mas reduce el costo. Aplica esa mejor mejora y repite hasta
+ * que ningun intercambio mejore el tour (optimo local 2-opt).
+ *
+ * El tour se representa como lista de ciudades sin repetir la ciudad de
+ * inicio al final: [0, c1, c2, ..., c_{n-1}]; el regreso a 0 es implicito.
+ * La ciudad 0 se mantiene fija en la posicion 0.
+ */
 public class TwoOpt {
 
     /** Resultado de la busqueda local 2-opt. */

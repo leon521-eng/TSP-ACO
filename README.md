@@ -19,7 +19,8 @@ del Viajero (TSP), en Java puro, sin librerías externas.
 
 ```
 aco-tsp/
-  codigo-java/       Aco.java, DatasetLoader.java, Main.java, TwoOpt.java, VerifySmall.java
+  codigo-java/       Aco.java, DatasetLoader.java, Main.java, TwoOpt.java,
+                     VerifySmall.java, VisorTSP.java
   datos/             wg59_xy.txt, uscap_xy.txt, sgb128_xy.txt (Burkardt)
   resultados-java/   CSV de convergencia y JSON de resultados (los genera Main)
 ```
@@ -47,7 +48,22 @@ java aco.Main polish ../datos/sgb128_xy.txt ../resultados-java/sgb128
 
 Salidas por dataset: `<prefijo>_convergencia.csv` (una fila por iteración,
 mejor costo acumulado, monótono no creciente), `<prefijo>_resultado.json`
-y, con `polish`, `<prefijo>_resultado_2opt.json`.
+y, con `polish`, `<prefijo>_resultado_2opt.json` y
+`<prefijo>_resultado_2opt_ruta.txt` (la ruta pulida, un índice por línea,
+para que el visor la lea sin un parser JSON).
+
+## Visor gráfico (Swing, sin dependencias)
+
+```bash
+cd codigo-java
+java aco.VisorTSP        # correr polish antes para tener los ruta.txt
+```
+
+Selector de dataset arriba, ruta dibujada en azul, ciudades etiquetadas,
+la ciudad 0 en rojo y la longitud total abajo — recalculada con
+`tourLength` desde las coordenadas, no copiada del JSON. La ventana se
+reescala sola al redimensionarla. Requiere un JRE con interfaz gráfica
+(no el `headless`); si lanza `HeadlessException`, instala `jre-openjdk`.
 
 ## Resultados obtenidos (protocolo de 5 semillas)
 
