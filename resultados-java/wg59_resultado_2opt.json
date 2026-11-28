@@ -1,0 +1,15 @@
+{
+  "dataset": "wg59",
+  "n_cities": 59,
+  "algorithm": "ACO (Ant System, Dorigo) + 2-opt",
+  "parameters": {"alpha": 1.0, "beta": 5.0, "rho": 0.5, "Q": 100.0, "n_ants": 59, "seed": 42, "start_city": 0, "iterations": 500, "seeds_tried": [1, 7, 42, 123, 2026], "seed_selection": "mejor de 5 semillas"},
+  "start_city": 0,
+  "best_route": [0, 20, 17, 25, 50, 49, 23, 45, 42, 34, 18, 38, 33, 31, 29, 32, 4, 43, 19, 15, 35, 16, 47, 58, 53, 7, 44, 13, 1, 9, 36, 8, 51, 26, 37, 3, 24, 55, 21, 39, 48, 2, 46, 5, 41, 40, 22, 30, 57, 11, 52, 12, 54, 6, 10, 27, 56, 28, 14, 0],
+  "best_distance": 1058.695601808477,
+  "aco_only_distance": 1098.9609358120838,
+  "improvement_absolute": 40.26533400360677,
+  "improvement_percent": 3.6639458866526913,
+  "n_swaps": 6,
+  "execution_time_seconds": 0.001221119,
+  "route_validated": true
+}

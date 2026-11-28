@@ -1,0 +1,244 @@
+package aco;
+
+import java.util.Random;
+
+public class Aco {
+
+    public static final double ALPHA = 1.0;
+    public static final double BETA = 5.0;
+    public static final double RHO = 0.5;
+    public static final double Q = 100.0;
+
+    /** Resultado de una corrida del ACO. */
+    public static class Result {
+        public int[] bestTour;        // longitud n, empieza en 0, sin 0 repetido al final
+        public double bestCost;
+        public double[] convergence;  // mejor costo acumulado por iteracion
+        public int iterations;
+        public double timeSeconds;
+        public double tau0;
+        public double alpha, beta, rho, q;
+        public int nAnts;
+        public long seed;
+        public int start;
+    }
+
+    /** Resultado del vecino mas cercano. */
+    public static class NnResult {
+        public int[] tour;
+        public double cost;
+    }
+
+    /**
+     * Tour voraz: desde `start`, siempre a la ciudad no visitada mas cercana.
+     * Espejo de nearest_neighbour() de aco.py.
+     */
+    public static NnResult nearestNeighbour(double[][] dist, int start) {
+        int n = dist.length;
+        boolean[] visited = new boolean[n];
+        int[] tour = new int[n];
+        tour[0] = start;
+        visited[start] = true;
+        int current = start;
+        for (int step = 1; step < n; step++) {
+            int best = -1;
+            double bestD = Double.POSITIVE_INFINITY;
+            for (int j = 0; j < n; j++) {
+                if (!visited[j] && dist[current][j] < bestD) {
+                    bestD = dist[current][j];
+                    best = j;
+                }
+            }
+            tour[step] = best;
+            visited[best] = true;
+            current = best;
+        }
+        NnResult r = new NnResult();
+        r.tour = tour;
+        r.cost = DatasetLoader.tourLength(tour, dist);
+        return r;
+    }
+
+    /**
+     * Ejecuta el Ant System sobre la matriz de distancias `dist`.
+     * Espejo de aco() de aco.py.
+     */
+    public static Result run(double[][] dist, int nIter,
+                             double alpha, double beta, double rho, double q,
+                             long seed, int start) {
+        return run(dist, nIter, alpha, beta, rho, q, seed, start, false);
+    }
+
+    public static Result run(double[][] dist, int nIter,
+                             double alpha, double beta, double rho, double q,
+                             long seed, int start, boolean verbose) {
+        int n = dist.length;
+        int m = n; // m = n hormigas (todas parten de `start`)
+        Random rng = new Random(seed);
+
+        // Heuristica eta = 1/d (diagonal en 0 para no elegir la misma ciudad).
+        double[][] etaBeta = new double[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                etaBeta[i][j] = (i == j) ? 0.0 : Math.pow(1.0 / dist[i][j], beta);
+            }
+        }
+
+        // Feromona inicial: tau0 = m / L_NN (Dorigo).
+        double tau0 = m / nearestNeighbour(dist, start).cost;
+        double[][] tau = new double[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                tau[i][j] = tau0;
+            }
+        }
+
+        int[] bestTour = null;
+        double bestCost = Double.POSITIVE_INFINITY;
+        double[] convergence = new double[nIter];
+        long t0 = System.nanoTime();
+
+        for (int it = 0; it < nIter; it++) {
+            // --- Construccion de tours: una hormiga a la vez ---
+            int[][] tours = new int[m][n];
+            double[] costs = new double[m];
+
+            for (int k = 0; k < m; k++) {
+                boolean[] visited = new boolean[n];
+                int[] tour = new int[n];
+                tour[0] = start;
+                visited[start] = true;
+                int current = start;
+
+                for (int step = 1; step < n; step++) {
+                    // Atractivo de cada ciudad: tau^alpha * eta^beta.
+                    double[] attr = new double[n];
+                    double total = 0.0;
+                    for (int j = 0; j < n; j++) {
+                        if (visited[j]) {
+                            attr[j] = 0.0;
+                        } else {
+                            attr[j] = Math.pow(tau[current][j], alpha) * etaBeta[current][j];
+                        }
+                        total += attr[j];
+                    }
+
+                    double r = rng.nextDouble();
+                    int nxt = -1;
+                    if (total > 0.0) {
+                        // Muestreo por ruleta (inversion de la CDF): primer
+                        // indice cuya probabilidad acumulada alcanza r.
+                        // attr[j] > 0 garantiza que nunca se elige una ciudad
+                        // visitada, ni siquiera si r == 0.0.
+                        double cum = 0.0;
+                        for (int j = 0; j < n; j++) {
+                            cum += attr[j] / total;
+                            if (attr[j] > 0.0 && cum >= r) {
+                                nxt = j;
+                                break;
+                            }
+                        }
+                        if (nxt == -1) {
+                            // Error de redondeo (r mayor que la suma acumulada):
+                            // ultima ciudad no visitada.
+                            for (int j = n - 1; j >= 0; j--) {
+                                if (!visited[j]) {
+                                    nxt = j;
+                                    break;
+                                }
+                            }
+                        }
+                    } else {
+                        // Sin opciones con atractivo (no debe pasar): reparto
+                        // uniforme entre las no visitadas, con el mismo r.
+                        int unvisited = 0;
+                        for (int j = 0; j < n; j++) {
+                            if (!visited[j]) {
+                                unvisited++;
+                            }
+                        }
+                        double cum = 0.0;
+                        double p = 1.0 / Math.max(unvisited, 1);
+                        for (int j = 0; j < n; j++) {
+                            if (!visited[j]) {
+                                cum += p;
+                                if (cum >= r) {
+                                    nxt = j;
+                                    break;
+                                }
+                            }
+                        }
+                        if (nxt == -1) {
+                            for (int j = n - 1; j >= 0; j--) {
+                                if (!visited[j]) {
+                                    nxt = j;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    tour[step] = nxt;
+                    visited[nxt] = true;
+                    current = nxt;
+                }
+                tours[k] = tour;
+                costs[k] = DatasetLoader.tourLength(tour, dist);
+            }
+
+            // --- Mejor tour de esta iteracion ---
+            for (int k = 0; k < m; k++) {
+                if (costs[k] < bestCost) {
+                    bestCost = costs[k];
+                    bestTour = tours[k].clone();
+                }
+            }
+            convergence[it] = bestCost;
+
+            // --- Actualizacion de feromona ---
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    tau[i][j] *= (1.0 - rho); // evaporacion en todas las aristas
+                }
+            }
+            // Deposito: cada hormiga aporta Q/L_k en las aristas de su tour,
+            // en ambos sentidos (TSP simetrico).
+            for (int k = 0; k < m; k++) {
+                double deposit = q / costs[k];
+                int[] t = tours[k];
+                for (int i = 0; i < n; i++) {
+                    int from = t[i];
+                    int to = t[(i + 1) % n];
+                    tau[from][to] += deposit;
+                    tau[to][from] += deposit;
+                }
+            }
+
+            if (verbose && (it % 50 == 0 || it == nIter - 1)) {
+                System.out.printf("  iter %d/%d: mejor hasta ahora = %.3f%n",
+                        it + 1, nIter, bestCost);
+            }
+        }
+
+        Result res = new Result();
+        res.bestTour = bestTour;
+        res.bestCost = bestCost;
+        res.convergence = convergence;
+        res.iterations = nIter;
+        res.timeSeconds = (System.nanoTime() - t0) / 1e9;
+        res.tau0 = tau0;
+        res.alpha = alpha;
+        res.beta = beta;
+        res.rho = rho;
+        res.q = q;
+        res.nAnts = m;
+        res.seed = seed;
+        res.start = start;
+        return res;
+    }
+
+    /** Atajo con los parametros clasicos de Dorigo. */
+    public static Result run(double[][] dist, int nIter, long seed) {
+        return run(dist, nIter, ALPHA, BETA, RHO, Q, seed, 0);
+    }
+}

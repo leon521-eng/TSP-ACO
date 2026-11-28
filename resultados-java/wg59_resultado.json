@@ -1,0 +1,11 @@
+{
+  "dataset": "wg59",
+  "n_cities": 59,
+  "algorithm": "ACO (Ant System, Dorigo)",
+  "parameters": {"alpha": 1.0, "beta": 5.0, "rho": 0.5, "Q": 100.0, "n_ants": 59, "seed": 42, "start_city": 0, "iterations": 500, "seeds_tried": [1, 7, 42, 123, 2026], "seed_selection": "mejor de 5 semillas"},
+  "best_route": [0, 20, 17, 25, 50, 49, 23, 45, 42, 33, 18, 38, 34, 31, 29, 32, 4, 43, 19, 15, 35, 16, 22, 40, 41, 5, 46, 2, 48, 39, 21, 55, 1, 9, 36, 8, 51, 26, 3, 37, 24, 13, 44, 7, 53, 58, 47, 30, 57, 11, 52, 12, 54, 6, 56, 27, 10, 28, 14, 0],
+  "best_distance": 1098.9609358120838,
+  "nearest_neighbour_distance": 1360.9738354879998,
+  "execution_time_seconds": 1.196982241,
+  "convergence_csv": "wg59_convergencia.csv"
+}
