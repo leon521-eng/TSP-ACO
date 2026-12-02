@@ -10,10 +10,12 @@ import java.util.Locale;
  * Optimo verificado por enumeracion en la guia: 20.895, ruta (0,1,3,5,4,2,0).
  * Vecino mas cercano desde 0: 28.6365 (la guia de teoria lo redondea a
  * 28.637; el programa imprime 28.636). La comprobacion usa tolerancia 0.01,
- * asi que ambos valores pasan.
+ * asi que ambos valores pasan. En el ejemplo hay un empate exacto en el
+ * vecino mas cercano (desde la ciudad 3, las ciudades 1 y 5 estan ambas a
+ * sqrt(10)); gana el indice menor, lo que hace el calculo determinista.
  *
- * Espejo de verify_small.py. Uso:
- *     java aco.VerifySmall
+ * Uso:
+ *     java aco.Main verify   (o java aco.VerifySmall)
  */
 public class VerifySmall {
 
@@ -55,7 +57,7 @@ public class VerifySmall {
             System.out.println("FALLO: el NN no coincide con la guia");
             ok = false;
         }
-        if (res.bestCost > nn.cost) {
+        if (res.bestCost >= nn.cost) {
             System.out.println("FALLO: ACO no supero al vecino mas cercano");
             ok = false;
         }

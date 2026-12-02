@@ -3,14 +3,14 @@ package aco;
 /**
  * 2-opt: busqueda local por intercambio de aristas, implementada desde cero.
  *
- * Espejo exacto de two_opt.py: dado un tour, busca repetidamente el par de
- * aristas cuya eliminacion y reconexion cruzada (inversion del segmento
- * entre ambas) mas reduce el costo. Aplica esa mejor mejora y repite hasta
- * que ningun intercambio mejore el tour (optimo local 2-opt).
+ * Dado un tour, busca repetidamente el par de aristas cuya eliminacion y
+ * reconexion cruzada (inversion del segmento entre ambas) mas reduce el
+ * costo. Aplica esa mejor mejora y repite hasta que ningun intercambio
+ * mejore el tour (optimo local 2-opt).
  *
  * El tour se representa como lista de ciudades sin repetir la ciudad de
- * inicio al final: [0, c1, c2, ..., c_{n-1}]; el regreso a 0 es implicito.
- * La ciudad 0 se mantiene fija en la posicion 0.
+ * inicio al final: [k, c1, c2, ..., c_{n-1}]; el regreso a k es implicito.
+ * La ciudad de inicio se mantiene fija en la posicion 0, sea cual sea.
  */
 public class TwoOpt {
 
@@ -23,9 +23,9 @@ public class TwoOpt {
     }
 
     /**
-     * Aplica 2-opt (mejor mejora) a `tour` hasta alcanzar un optimo local.
-     * Espejo de two_opt() de two_opt.py, incluido el epsilon 1e-12 y el
-     * desempate "el primer mejor encontrado gana".
+     * Aplica 2-opt (mejor mejora) a `tour` hasta alcanzar un optimo local,
+     * con epsilon 1e-12 para no ciclar por redondeo y desempate "el primer
+     * mejor encontrado gana".
      */
     public static Result polish(int[] tourIn, double[][] dist) {
         int[] tour = tourIn.clone();

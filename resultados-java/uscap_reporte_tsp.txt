@@ -1,0 +1,37 @@
+========================================================================
+ REPORTE TSP — ACO (Ant System, Dorigo) + 2-opt
+========================================================================
+Fecha                : 2026-12-01T20:41:20
+Dataset              : uscap (50 ciudades)
+Archivo              : ../datos/uscap_xy.txt
+Ciudad de inicio     : 0
+Parametros           : alpha=1.0, beta=5.0, rho=0.5, Q=100.0, hormigas=50
+Iteraciones          : 500
+Semillas probadas    : [1, 7, 42, 123, 2026]
+Seleccion de semilla : mejor de 5 semillas
+Semilla usada        : 42
+
+Resultados
+  Vecino mas cercano : 22004.462574
+  ACO                : 20241.440743  (mejora 8.01 %, 0.403 s)
+  ACO + 2-opt        : 19222.140334  (mejora 5.04 % vs ACO, 7 swaps, 0.000662 s)
+  Total de tiempos   : 0.404 s
+  Ruta validada      : si (permutacion completa y costo recalculado)
+
+Ruta final (2-opt):
+  0 -> 8 -> 9 -> 39 -> 32 -> 45 -> 19 -> 7 -> 29 -> 6 -> 38 -> 20
+  18 -> 28 -> 44 -> 31 -> 37 -> 47 -> 34 -> 21 -> 48 -> 12 -> 24 -> 15
+  26 -> 14 -> 22 -> 40 -> 33 -> 25 -> 11 -> 36 -> 46 -> 1 -> 10 -> 4
+  27 -> 43 -> 2 -> 30 -> 5 -> 49 -> 35 -> 42 -> 17 -> 23 -> 3 -> 13
+  16 -> 41 -> 0
+
+Archivos generados
+  uscap_convergencia.csv
+  uscap_convergencia.png
+  uscap_resultado.json
+  uscap_resultado_ruta.txt
+  uscap_resultado_2opt.json
+  uscap_resultado_2opt_ruta.txt
+  uscap_ruta.png
+  uscap_reporte_tsp.txt
+========================================================================

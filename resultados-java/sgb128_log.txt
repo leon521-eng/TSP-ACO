@@ -1,0 +1,23 @@
+[sgb128] 128 ciudades — protocolo 5 semillas a 300 iters (inicio 0, NN: 25721.870)
+[sgb128] semilla 1: 18909.246 (1.6 s)
+[sgb128] semilla 7: 19447.112 (2.3 s)
+[sgb128] semilla 42: 19346.919 (1.2 s)
+[sgb128] semilla 123: 19187.052 (1.1 s)
+[sgb128] semilla 2026: 19351.210 (1.1 s)
+[sgb128] mejor semilla: 1 (18909.246) -> re-corrida a 500 iters
+[sgb128] 128 ciudades, 500 iteraciones, semilla 1, inicio 0
+[sgb128] vecino mas cercano desde 0: 25721.870
+  iter 1/500: mejor hasta ahora = 24427.342
+  iter 51/500: mejor hasta ahora = 18909.246
+  iter 101/500: mejor hasta ahora = 18909.246
+  iter 151/500: mejor hasta ahora = 18909.246
+  iter 201/500: mejor hasta ahora = 18909.246
+  iter 251/500: mejor hasta ahora = 18909.246
+  iter 301/500: mejor hasta ahora = 18909.246
+  iter 351/500: mejor hasta ahora = 18909.246
+  iter 401/500: mejor hasta ahora = 18909.246
+  iter 451/500: mejor hasta ahora = 18909.246
+  iter 500/500: mejor hasta ahora = 18909.246
+[sgb128] ACO: mejor costo 18909.246 en 1.8 s  (mejora vs NN: 26.5%)
+[sgb128] guardado: ../resultados-java/sgb128_convergencia.csv/.png, ../resultados-java/sgb128_resultado.json, ../resultados-java/sgb128_resultado_ruta.txt, ../resultados-java/sgb128_ruta.png, ../resultados-java/sgb128_reporte_tsp.txt
+[sgb128] ACO 18909.246 -> 2-opt 17963.942 (mejora 5.00%, 19 swaps, 0.01 s)

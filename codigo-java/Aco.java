@@ -6,10 +6,10 @@ import java.util.Random;
  * ACO (Ant Colony Optimization, Ant System de Dorigo) implementado desde
  * cero para el Proyecto Final III — TSP con Metaheurísticas.
  *
- * Espejo exacto de aco.py: mismas formulas, mismos parametros y mismo
- * orden de operaciones. Solo cambia el generador aleatorio (java.util.Random
- * en vez de numpy), asi que los resultados numericos difieren ligeramente
- * de la version Python, pero deben caer en el mismo rango.
+ * Mismas formulas, mismos parametros y mismo orden de operaciones que la
+ * version en Python del proyecto, con un generador aleatorio propio
+ * (java.util.Random con semilla), asi que una corrida dada es siempre
+ * reproducible.
  *
  * Parametros clasicos de Dorigo (segun la guia de teoria):
  *     alpha = 1  (peso de la feromona)
@@ -17,7 +17,7 @@ import java.util.Random;
  *     rho   = 0.5 (evaporacion)
  *     Q     = 100 (constante de deposito)
  *     m     = n  (m = n hormigas; todas parten de la ciudad de inicio)
- * Ciudad de inicio fija: 0 (reproducibilidad).
+ * Ciudad de inicio: parametro `start` (por defecto 0, para comparabilidad).
  * Feromona inicial: tau0 = m / L_NN (costo del vecino mas cercano).
  */
 public class Aco {
@@ -29,9 +29,10 @@ public class Aco {
 
     /** Resultado de una corrida del ACO. */
     public static class Result {
-        public int[] bestTour;        // longitud n, empieza en 0, sin 0 repetido al final
+        public int[] bestTour;        // longitud n, empieza en `start`, sin repetir el inicio
         public double bestCost;
         public double[] convergence;  // mejor costo acumulado por iteracion
+        public double[] iterationBest; // mejor costo de cada iteracion suelta
         public int iterations;
         public double timeSeconds;
         public double tau0;
@@ -49,7 +50,8 @@ public class Aco {
 
     /**
      * Tour voraz: desde `start`, siempre a la ciudad no visitada mas cercana.
-     * Espejo de nearest_neighbour() de aco.py.
+     * En empates de distancia gana el indice menor (se recorre j = 0..n-1),
+     * asi que el resultado es determinista.
      */
     public static NnResult nearestNeighbour(double[][] dist, int start) {
         int n = dist.length;
@@ -78,8 +80,8 @@ public class Aco {
     }
 
     /**
-     * Ejecuta el Ant System sobre la matriz de distancias `dist`.
-     * Espejo de aco() de aco.py.
+     * Ejecuta el Ant System sobre la matriz de distancias `dist`,
+     * con las m = n hormigas partiendo todas de la ciudad `start`.
      */
     public static Result run(double[][] dist, int nIter,
                              double alpha, double beta, double rho, double q,
@@ -95,10 +97,14 @@ public class Aco {
         Random rng = new Random(seed);
 
         // Heuristica eta = 1/d (diagonal en 0 para no elegir la misma ciudad).
+        // Math.max(..., 1e-12): si dos ciudades distintas cayeran en las mismas
+        // coordenadas, 1/0 daria Infinity y luego NaN en las probabilidades.
         double[][] etaBeta = new double[n][n];
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                etaBeta[i][j] = (i == j) ? 0.0 : Math.pow(1.0 / dist[i][j], beta);
+                etaBeta[i][j] = (i == j)
+                        ? 0.0
+                        : Math.pow(1.0 / Math.max(dist[i][j], 1e-12), beta);
             }
         }
 
@@ -114,9 +120,23 @@ public class Aco {
         int[] bestTour = null;
         double bestCost = Double.POSITIVE_INFINITY;
         double[] convergence = new double[nIter];
+        double[] iterationBest = new double[nIter];
+        double[][] choice = new double[n][n];
+        double[] attr = new double[n]; // reutilizado en cada paso de cada hormiga
         long t0 = System.nanoTime();
 
         for (int it = 0; it < nIter; it++) {
+            // Atractivo tau^alpha * eta^beta: dentro de una iteracion la
+            // feromona no cambia, asi que se calcula una sola vez (n^2) en
+            // vez de m*(n-1)*n veces. El valor numerico es identico.
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    choice[i][j] = (i == j)
+                            ? 0.0
+                            : Math.pow(tau[i][j], alpha) * etaBeta[i][j];
+                }
+            }
+
             // --- Construccion de tours: una hormiga a la vez ---
             int[][] tours = new int[m][n];
             double[] costs = new double[m];
@@ -129,15 +149,10 @@ public class Aco {
                 int current = start;
 
                 for (int step = 1; step < n; step++) {
-                    // Atractivo de cada ciudad: tau^alpha * eta^beta.
-                    double[] attr = new double[n];
+                    // Atractivo de cada ciudad: 0 si ya esta visitada.
                     double total = 0.0;
                     for (int j = 0; j < n; j++) {
-                        if (visited[j]) {
-                            attr[j] = 0.0;
-                        } else {
-                            attr[j] = Math.pow(tau[current][j], alpha) * etaBeta[current][j];
-                        }
+                        attr[j] = visited[j] ? 0.0 : choice[current][j];
                         total += attr[j];
                     }
 
@@ -204,14 +219,19 @@ public class Aco {
                 costs[k] = DatasetLoader.tourLength(tour, dist);
             }
 
-            // --- Mejor tour de esta iteracion ---
+            // --- Mejor tour de esta iteracion (y mejor de la iteracion) ---
+            double bestOfIteration = Double.POSITIVE_INFINITY;
             for (int k = 0; k < m; k++) {
+                if (costs[k] < bestOfIteration) {
+                    bestOfIteration = costs[k];
+                }
                 if (costs[k] < bestCost) {
                     bestCost = costs[k];
                     bestTour = tours[k].clone();
                 }
             }
             convergence[it] = bestCost;
+            iterationBest[it] = bestOfIteration;
 
             // --- Actualizacion de feromona ---
             for (int i = 0; i < n; i++) {
@@ -242,6 +262,7 @@ public class Aco {
         res.bestTour = bestTour;
         res.bestCost = bestCost;
         res.convergence = convergence;
+        res.iterationBest = iterationBest;
         res.iterations = nIter;
         res.timeSeconds = (System.nanoTime() - t0) / 1e9;
         res.tau0 = tau0;
@@ -255,7 +276,7 @@ public class Aco {
         return res;
     }
 
-    /** Atajo con los parametros clasicos de Dorigo. */
+    /** Atajo con los parametros clasicos de Dorigo y ciudad de inicio 0. */
     public static Result run(double[][] dist, int nIter, long seed) {
         return run(dist, nIter, ALPHA, BETA, RHO, Q, seed, 0);
     }

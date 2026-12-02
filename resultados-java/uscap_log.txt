@@ -1,0 +1,23 @@
+[uscap] 50 ciudades — protocolo 5 semillas a 300 iters (inicio 0, NN: 22004.463)
+[uscap] semilla 1: 20588.758 (0.2 s)
+[uscap] semilla 7: 20409.634 (0.1 s)
+[uscap] semilla 42: 20241.441 (0.2 s)
+[uscap] semilla 123: 20508.324 (0.1 s)
+[uscap] semilla 2026: 20404.690 (0.1 s)
+[uscap] mejor semilla: 42 (20241.441) -> re-corrida a 500 iters
+[uscap] 50 ciudades, 500 iteraciones, semilla 42, inicio 0
+[uscap] vecino mas cercano desde 0: 22004.463
+  iter 1/500: mejor hasta ahora = 22564.208
+  iter 51/500: mejor hasta ahora = 20241.441
+  iter 101/500: mejor hasta ahora = 20241.441
+  iter 151/500: mejor hasta ahora = 20241.441
+  iter 201/500: mejor hasta ahora = 20241.441
+  iter 251/500: mejor hasta ahora = 20241.441
+  iter 301/500: mejor hasta ahora = 20241.441
+  iter 351/500: mejor hasta ahora = 20241.441
+  iter 401/500: mejor hasta ahora = 20241.441
+  iter 451/500: mejor hasta ahora = 20241.441
+  iter 500/500: mejor hasta ahora = 20241.441
+[uscap] ACO: mejor costo 20241.441 en 0.4 s  (mejora vs NN: 8.0%)
+[uscap] guardado: ../resultados-java/uscap_convergencia.csv/.png, ../resultados-java/uscap_resultado.json, ../resultados-java/uscap_resultado_ruta.txt, ../resultados-java/uscap_ruta.png, ../resultados-java/uscap_reporte_tsp.txt
+[uscap] ACO 20241.441 -> 2-opt 19222.140 (mejora 5.04%, 7 swaps, 0.00 s)

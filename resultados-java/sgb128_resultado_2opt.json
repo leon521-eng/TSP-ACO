@@ -10,6 +10,13 @@
   "improvement_absolute": 945.3045025311185,
   "improvement_percent": 4.999165475115641,
   "n_swaps": 19,
-  "execution_time_seconds": 0.004669557,
+  "aco_execution_time_seconds": 1.809548935,
+  "two_opt_execution_time_seconds": 0.005104364,
+  "total_execution_time_seconds": 1.814653299,
+  "convergence_csv": "sgb128_convergencia.csv",
+  "convergence_png": "sgb128_convergencia.png",
+  "route_png": "sgb128_ruta.png",
+  "route_txt": "sgb128_resultado_2opt_ruta.txt",
+  "report_txt": "sgb128_reporte_tsp.txt",
   "route_validated": true
 }

@@ -1,0 +1,37 @@
+========================================================================
+ REPORTE TSP — ACO (Ant System, Dorigo) + 2-opt
+========================================================================
+Fecha                : 2026-12-01T20:41:19
+Dataset              : wg59 (59 ciudades)
+Archivo              : ../datos/wg59_xy.txt
+Ciudad de inicio     : 0
+Parametros           : alpha=1.0, beta=5.0, rho=0.5, Q=100.0, hormigas=59
+Iteraciones          : 500
+Semillas probadas    : [1, 7, 42, 123, 2026]
+Seleccion de semilla : mejor de 5 semillas
+Semilla usada        : 42
+
+Resultados
+  Vecino mas cercano : 1360.973835
+  ACO                : 1098.960936  (mejora 19.25 %, 0.411 s)
+  ACO + 2-opt        : 1058.695602  (mejora 3.66 % vs ACO, 6 swaps, 0.000750 s)
+  Total de tiempos   : 0.412 s
+  Ruta validada      : si (permutacion completa y costo recalculado)
+
+Ruta final (2-opt):
+  0 -> 20 -> 17 -> 25 -> 50 -> 49 -> 23 -> 45 -> 42 -> 34 -> 18 -> 38
+  33 -> 31 -> 29 -> 32 -> 4 -> 43 -> 19 -> 15 -> 35 -> 16 -> 47 -> 58
+  53 -> 7 -> 44 -> 13 -> 1 -> 9 -> 36 -> 8 -> 51 -> 26 -> 37 -> 3
+  24 -> 55 -> 21 -> 39 -> 48 -> 2 -> 46 -> 5 -> 41 -> 40 -> 22 -> 30
+  57 -> 11 -> 52 -> 12 -> 54 -> 6 -> 10 -> 27 -> 56 -> 28 -> 14 -> 0
+
+Archivos generados
+  wg59_convergencia.csv
+  wg59_convergencia.png
+  wg59_resultado.json
+  wg59_resultado_ruta.txt
+  wg59_resultado_2opt.json
+  wg59_resultado_2opt_ruta.txt
+  wg59_ruta.png
+  wg59_reporte_tsp.txt
+========================================================================

@@ -10,6 +10,13 @@
   "improvement_absolute": 1019.3004087810841,
   "improvement_percent": 5.035710756622848,
   "n_swaps": 7,
-  "execution_time_seconds": 0.001015127,
+  "aco_execution_time_seconds": 0.403184121,
+  "two_opt_execution_time_seconds": 6.62227E-4,
+  "total_execution_time_seconds": 0.403846348,
+  "convergence_csv": "uscap_convergencia.csv",
+  "convergence_png": "uscap_convergencia.png",
+  "route_png": "uscap_ruta.png",
+  "route_txt": "uscap_resultado_2opt_ruta.txt",
+  "report_txt": "uscap_reporte_tsp.txt",
   "route_validated": true
 }

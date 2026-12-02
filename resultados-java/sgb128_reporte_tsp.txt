@@ -1,0 +1,43 @@
+========================================================================
+ REPORTE TSP — ACO (Ant System, Dorigo) + 2-opt
+========================================================================
+Fecha                : 2026-12-01T20:41:30
+Dataset              : sgb128 (128 ciudades)
+Archivo              : ../datos/sgb128_xy.txt
+Ciudad de inicio     : 0
+Parametros           : alpha=1.0, beta=5.0, rho=0.5, Q=100.0, hormigas=128
+Iteraciones          : 500
+Semillas probadas    : [1, 7, 42, 123, 2026]
+Seleccion de semilla : mejor de 5 semillas
+Semilla usada        : 1
+
+Resultados
+  Vecino mas cercano : 25721.869968
+  ACO                : 18909.246098  (mejora 26.49 %, 1.810 s)
+  ACO + 2-opt        : 17963.941595  (mejora 5.00 % vs ACO, 19 swaps, 0.005104 s)
+  Total de tiempos   : 1.815 s
+  Ruta validada      : si (permutacion completa y costo recalculado)
+
+Ruta final (2-opt):
+  0 -> 127 -> 47 -> 27 -> 11 -> 116 -> 55 -> 23 -> 36 -> 81 -> 111 -> 106
+  3 -> 66 -> 25 -> 45 -> 58 -> 79 -> 126 -> 9 -> 97 -> 26 -> 119 -> 113
+  8 -> 57 -> 82 -> 56 -> 19 -> 108 -> 16 -> 84 -> 52 -> 35 -> 53 -> 76
+  40 -> 41 -> 32 -> 72 -> 50 -> 38 -> 29 -> 31 -> 94 -> 95 -> 13 -> 73
+  75 -> 42 -> 14 -> 99 -> 48 -> 104 -> 77 -> 65 -> 103 -> 67 -> 30 -> 51
+  69 -> 105 -> 21 -> 115 -> 4 -> 24 -> 71 -> 70 -> 1 -> 80 -> 62 -> 100
+  44 -> 86 -> 112 -> 43 -> 92 -> 93 -> 88 -> 87 -> 98 -> 89 -> 59 -> 123
+  110 -> 90 -> 85 -> 125 -> 18 -> 101 -> 54 -> 78 -> 33 -> 17 -> 2 -> 28
+  68 -> 39 -> 96 -> 121 -> 114 -> 74 -> 10 -> 124 -> 6 -> 34 -> 22 -> 107
+  102 -> 117 -> 60 -> 20 -> 122 -> 46 -> 83 -> 109 -> 49 -> 91 -> 64 -> 120
+  12 -> 5 -> 118 -> 63 -> 7 -> 37 -> 15 -> 61 -> 0
+
+Archivos generados
+  sgb128_convergencia.csv
+  sgb128_convergencia.png
+  sgb128_resultado.json
+  sgb128_resultado_ruta.txt
+  sgb128_resultado_2opt.json
+  sgb128_resultado_2opt_ruta.txt
+  sgb128_ruta.png
+  sgb128_reporte_tsp.txt
+========================================================================

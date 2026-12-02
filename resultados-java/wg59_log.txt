@@ -1,0 +1,23 @@
+[wg59] 59 ciudades — protocolo 5 semillas a 300 iters (inicio 0, NN: 1360.974)
+[wg59] semilla 1: 1137.179 (0.2 s)
+[wg59] semilla 7: 1136.280 (0.3 s)
+[wg59] semilla 42: 1098.961 (0.3 s)
+[wg59] semilla 123: 1115.019 (0.2 s)
+[wg59] semilla 2026: 1112.874 (0.1 s)
+[wg59] mejor semilla: 42 (1098.961) -> re-corrida a 500 iters
+[wg59] 59 ciudades, 500 iteraciones, semilla 42, inicio 0
+[wg59] vecino mas cercano desde 0: 1360.974
+  iter 1/500: mejor hasta ahora = 1229.837
+  iter 51/500: mejor hasta ahora = 1098.961
+  iter 101/500: mejor hasta ahora = 1098.961
+  iter 151/500: mejor hasta ahora = 1098.961
+  iter 201/500: mejor hasta ahora = 1098.961
+  iter 251/500: mejor hasta ahora = 1098.961
+  iter 301/500: mejor hasta ahora = 1098.961
+  iter 351/500: mejor hasta ahora = 1098.961
+  iter 401/500: mejor hasta ahora = 1098.961
+  iter 451/500: mejor hasta ahora = 1098.961
+  iter 500/500: mejor hasta ahora = 1098.961
+[wg59] ACO: mejor costo 1098.961 en 0.4 s  (mejora vs NN: 19.3%)
+[wg59] guardado: ../resultados-java/wg59_convergencia.csv/.png, ../resultados-java/wg59_resultado.json, ../resultados-java/wg59_resultado_ruta.txt, ../resultados-java/wg59_ruta.png, ../resultados-java/wg59_reporte_tsp.txt
+[wg59] ACO 1098.961 -> 2-opt 1058.696 (mejora 3.66%, 6 swaps, 0.00 s)
